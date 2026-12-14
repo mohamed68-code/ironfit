@@ -71,3 +71,11 @@
 .detail-media .plan-table { font-size: 12px; }
 .detail-media .related-list { gap: 8px; }
 .detail-media .related-item img { width: 52px; height: 40px; object-fit: cover; }
+
+/* the dose table sits in the narrow media column: it must fit, never clip */
+.detail-media .table-wrap { overflow: visible; }
+.detail-media .plan-table { min-width: 0; width: 100%; table-layout: fixed; font-size: 12px; }
+.detail-media .plan-table th, .detail-media .plan-table td { padding: 7px 6px; }
+.detail-media .plan-table thead th { font-size: 9.5px; letter-spacing: .06em; }
+.detail-media .plan-table th:nth-child(1), .detail-media .plan-table td:nth-child(1) { width: 38%; }
+.detail-media .plan-table td.num { white-space: normal; }

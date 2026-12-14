@@ -63,3 +63,11 @@
   .detail-layout { grid-template-columns: 1fr; }
   .detail-media { position: static; }
 }
+
+/* the media column carries the video, then the dose table and related lifts */
+.detail-media { display: grid; gap: var(--s-4); align-content: start; }
+.detail-media .technique-block { padding: var(--s-4); }
+.detail-media .technique-block h2 { font-size: .95rem; }
+.detail-media .plan-table { font-size: 12px; }
+.detail-media .related-list { gap: 8px; }
+.detail-media .related-item img { width: 52px; height: 40px; object-fit: cover; }

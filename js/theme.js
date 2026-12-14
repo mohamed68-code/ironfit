@@ -52,7 +52,9 @@
     var btn = document.getElementById('themeToggle');
     if (!btn) { return; }
     var isDark = IronTheme.get() === 'dark';
-    btn.textContent = isDark ? '☾' : '☀';
+    btn.innerHTML = isDark
+      ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/></svg>';
     btn.setAttribute('aria-pressed', String(!isDark));
     btn.setAttribute('data-tip', isDark ? 'Switch to light' : 'Switch to dark');
     btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');

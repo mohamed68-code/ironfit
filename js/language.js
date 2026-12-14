@@ -16,6 +16,7 @@
 
   var I18N = {
     en: {
+      'lib.videoBadge': 'YouTube video',
       'team.name1': 'Mohamed Esam',
       'team.name2': 'Nouredin Negm',
       'team.name3': 'Mahmoud Eldamaty',
@@ -380,6 +381,7 @@
       'ass.typing': 'IRONFIT AI is typing'
     },
     ar: {
+      'lib.videoBadge': 'فيديو يوتيوب',
       'team.name1': 'محمد عصام',
       'team.name2': 'نور الدين نجم',
       'team.name3': 'محمود الدماطي',

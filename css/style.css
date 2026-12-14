@@ -1676,3 +1676,8 @@ html[lang="ar"] .section-title { letter-spacing: 0; }
 .empty-line { font-size: 13px; color: var(--text-mute); text-align: center; padding: var(--s-4); }
 .ex-link { font-weight: 700; color: var(--text); }
 .ex-link:hover { color: var(--purple); }
+
+/* breadcrumb separators need air on both sides */
+.crumbs a + span, .crumbs span + a { margin-inline: 7px; }
+.crumbs { display: inline-flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.icon-btn svg { display: block; }

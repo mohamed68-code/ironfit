@@ -708,16 +708,23 @@
   function video(ex) { return VIDEOS[ex.id] || null; }
   function demoImage(ex) { return 'images/demo-' + ex.demo + '.svg'; }
 
+  /* The catalogue shows the video's own frame; the illustration is the fallback. */
+  function thumb(ex) {
+    var v = video(ex);
+    return v ? 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg' : demoImage(ex);
+  }
+
   /* ---------------------------------------------------------------- cards */
   function card(ex) {
     var v = video(ex);
     var a = document.createElement('a');
     a.className = 'ex-card';
     a.href = 'exercise-details.html?ex=' + ex.id;
+    var alt = name(ex) + (v ? ' demonstration video thumbnail' : ' demonstration illustration');
     a.innerHTML =
       '<div class="ex-media">' +
-        '<img src="' + demoImage(ex) + '" alt="' + name(ex) + ' demonstration illustration">' +
-        '<span class="badge-demo">' + (v ? 'YouTube' : t('lib.demoLabel')) + '</span>' +
+        '<img src="' + thumb(ex) + '" alt="' + alt + '" loading="lazy" data-fallback="' + demoImage(ex) + '">' +
+        '<span class="badge-demo">' + (v ? t('lib.videoBadge') : t('lib.demoLabel')) + '</span>' +
       '</div>' +
       '<div class="ex-body">' +
         '<h3>' + name(ex) + '</h3>' +
@@ -743,12 +750,25 @@
     return hay.indexOf(state.query.toLowerCase()) !== -1;
   }
 
+  function wireFallbacks(scope) {
+    (scope || document).querySelectorAll('.ex-media img[data-fallback]').forEach(function (img) {
+      if (img.dataset.wired === '1') { return; }
+      img.dataset.wired = '1';
+      img.addEventListener('error', function () {
+        img.src = img.getAttribute('data-fallback');
+        var badge = img.parentNode.querySelector('.badge-demo');
+        if (badge) { badge.textContent = t('lib.demoLabel'); }
+      });
+    });
+  }
+
   function renderLibrary() {
     var grid = document.getElementById('libGrid');
     if (!grid) { return; }
     var list = EXERCISES.filter(matches);
     grid.innerHTML = '';
     list.forEach(function (ex) { grid.appendChild(card(ex)); });
+    wireFallbacks(grid);
     var empty = document.getElementById('libEmpty');
     if (empty) { empty.hidden = list.length !== 0; }
     var count = document.getElementById('libCount');
@@ -811,6 +831,7 @@
       var ex = byId(id);
       if (ex) { wrap.appendChild(card(ex)); }
     });
+    wireFallbacks(wrap);
   }
 
   /* ------------------------------------------------------------- details */
@@ -894,15 +915,25 @@
       tbody.appendChild(tr);
     });
 
+    var mediaCol = document.querySelector('.detail-media');
+    if (mediaCol) {
+      [document.getElementById('detailSets'), document.getElementById('detailRelated')].forEach(function (node) {
+        if (!node) { return; }
+        var block = node.closest('.technique-block');
+        if (block && block.parentNode !== mediaCol) { mediaCol.appendChild(block); }
+      });
+    }
+
     var related = document.getElementById('detailRelated');
     related.innerHTML = '';
     EXERCISES.filter(function (other) { return other.muscle === ex.muscle && other.id !== ex.id; }).slice(0, 3).forEach(function (other) {
       var a = document.createElement('a');
       a.className = 'related-item';
       a.href = 'exercise-details.html?ex=' + other.id;
-      a.innerHTML = '<img src="' + demoImage(other) + '" alt=""><div><b>' + name(other) + '</b><span>' + t('muscle.' + other.muscle) + '</span></div><span aria-hidden="true">→</span>';
+      a.innerHTML = '<img src="' + thumb(other) + '" alt="" loading="lazy" data-fallback="' + demoImage(other) + '"><div><b>' + name(other) + '</b><span>' + t('muscle.' + other.muscle) + '</span></div><span aria-hidden="true">→</span>';
       related.appendChild(a);
     });
+    wireFallbacks(related);
   }
 
   function wireDetails() {

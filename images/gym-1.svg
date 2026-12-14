@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#1F2937"/></linearGradient></defs><rect width="720" height="440" fill="url(#g)"/><rect x="424" y="255" width="60" height="73" rx="14" fill="#fff" opacity="0.1"/><rect x="527" y="247" width="127" height="101" rx="14" fill="#fff" opacity="0.07"/><rect x="627" y="151" width="179" height="57" rx="14" fill="#fff" opacity="0.07"/><rect x="173" y="88" width="114" height="108" rx="14" fill="#fff" opacity="0.1"/><rect x="646" y="115" width="129" height="52" rx="14" fill="#fff" opacity="0.1"/><rect x="105" y="209" width="170" height="111" rx="14" fill="#fff" opacity="0.04"/>
+<g stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none">
+  <circle cx="560" cy="300" r="70"/><circle cx="560" cy="300" r="46"/>
+</g>
+<text x="44" y="392" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700" fill="#fff" fill-opacity=".9">Iron floor</text></svg>

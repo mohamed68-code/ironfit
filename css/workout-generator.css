@@ -1,0 +1,80 @@
+/* ==========================================================================
+   IRONFIT — workout-generator.css
+   A build screen: controls on top, then the generated week as day cards.
+   ========================================================================== */
+
+.gen-controls {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.gen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--s-4); }
+.gen-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.gen-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--s-3);
+  margin-block: var(--s-5);
+}
+.gen-summary .kpi b { font-size: 1.25rem; }
+
+.plan-week { display: grid; gap: var(--s-4); }
+.day-card { border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+.day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding: var(--s-4) var(--s-5);
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.day-head h3 { font-size: 1.05rem; }
+.day-head .day-meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-mute); font-weight: 700; }
+.day-card .table-wrap { border: 0; border-radius: 0; box-shadow: none; }
+.day-foot {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--s-3) var(--s-5);
+  border-block-start: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.day-card.is-rest .day-head { background: var(--accent-soft); }
+.day-card.is-rest .day-head h3 { color: var(--text); }
+.rest-body { padding: var(--s-5); display: grid; gap: 8px; }
+
+.ex-tools { display: inline-flex; gap: 6px; }
+.ex-tools button {
+  width: 32px; height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.ex-tools button:hover { background: var(--surface-3); color: var(--text); }
+.ex-tools button.is-done { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+
+.empty-plan {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-3);
+  text-align: center;
+  padding: clamp(30px, 6vw, 60px);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+@media (max-width: 760px) {
+  .gen-actions .btn { flex: 1 1 100%; }
+}

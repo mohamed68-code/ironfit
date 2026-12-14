@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body Analyzer — IRONFIT</title>
+  <meta name="description" content="IRONFIT body assessment: BMI, training recommendations and a suggested split from your age, height, weight, experience, goal and equipment.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Body Analyzer — IRONFIT">
+  <meta property="og:description" content="IRONFIT body assessment: BMI, training recommendations and a suggested split from your age, height, weight, experience, goal and equipment.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/body-analyzer.css">
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="body-analyzer">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="IRONFIT logo">
+          <span>IRONFIT<small data-i18n="brand.tagline">Smart Fitness</small></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="body-analyzer.html" data-i18n="nav.analyzer">Body Analyzer</a></li>
+          <li><a href="workout-generator.html" data-i18n="nav.generator">Workout Plan</a></li>
+          <li><a href="exercises.html" data-i18n="nav.library">Exercises</a></li>
+          <li><a href="progress.html" data-i18n="nav.progress">Progress</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Join</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">☾</button>
+          <a class="btn btn-sm nav-cta" href="workout-generator.html" data-i18n="nav.buildPlan">Build my plan</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============================== PAGE HEAD ============================= -->
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a><span aria-hidden="true">/</span><span data-i18n="nav.analyzer">Body Analyzer</span>
+          </nav>
+          <span class="eyebrow" data-i18n="an.eyebrow">Step 1 of 2</span>
+          <h1 data-i18n="an.title">Body assessment</h1>
+          <p data-i18n="an.intro">Six answers are enough to size a training week. Nothing is uploaded: the form is scored in your browser and saved on this device only.</p>
+        </div>
+      </section>
+
+      <section class="section tight">
+        <div class="container analyzer-layout">
+          <!-- ------------------------------- form ------------------------------- -->
+          <form class="form analyzer-form" id="analyzerForm" novalidate>
+            <fieldset class="form-section">
+              <legend data-i18n="an.sectionYou">1. About you</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label" for="age"><span data-i18n="an.age">Age</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="number" id="age" name="age" min="14" max="90" step="1" placeholder="24" required aria-describedby="ageError">
+                  <span class="error" id="ageError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="label" for="gender" data-i18n="an.gender">Gender (optional)</label>
+                  <select class="select" id="gender" name="gender">
+                    <option value="" data-i18n="an.preferNot">Prefer not to say</option>
+                    <option value="male" data-i18n="an.male">Male</option>
+                    <option value="female" data-i18n="an.female">Female</option>
+                  </select>
+                  <span class="hint" data-i18n="an.genderHint">Only used to word the summary, never to score it.</span>
+                </div>
+                <div class="field">
+                  <label class="label" for="height"><span data-i18n="an.height">Height (cm)</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="number" id="height" name="height" min="120" max="230" step="0.5" placeholder="178" required aria-describedby="heightError">
+                  <span class="error" id="heightError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="label" for="weight"><span data-i18n="an.weight">Weight (kg)</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" type="number" id="weight" name="weight" min="35" max="250" step="0.1" placeholder="78" required aria-describedby="weightError">
+                  <span class="error" id="weightError" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend data-i18n="an.sectionTraining">2. Your training</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="label" for="experience"><span data-i18n="an.experience">Experience</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="experience" name="experience" required aria-describedby="experienceError">
+                    <option value="" data-i18n="an.choose">Choose…</option>
+                    <option value="beginner" data-i18n="an.expBeginner">Beginner — under 6 months</option>
+                    <option value="intermediate" data-i18n="an.expIntermediate">Intermediate — 6 months to 2 years</option>
+                    <option value="advanced" data-i18n="an.expAdvanced">Advanced — 2 years or more</option>
+                  </select>
+                  <span class="error" id="experienceError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="label" for="goal"><span data-i18n="an.goal">Main goal</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="goal" name="goal" required aria-describedby="goalError">
+                    <option value="" data-i18n="an.choose">Choose…</option>
+                    <option value="hypertrophy" data-i18n="goal.hypertrophy">Muscle hypertrophy</option>
+                    <option value="strength" data-i18n="goal.strength">Strength</option>
+                    <option value="fatloss" data-i18n="goal.fatloss">Weight loss</option>
+                    <option value="general" data-i18n="goal.general">General fitness</option>
+                    <option value="endurance" data-i18n="goal.endurance">Endurance</option>
+                  </select>
+                  <span class="error" id="goalError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="label" for="days"><span data-i18n="an.days">Training days per week</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="days" name="days" required aria-describedby="daysError">
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                  </select>
+                  <span class="error" id="daysError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label class="label" for="duration"><span data-i18n="an.duration">Workout duration</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="duration" name="duration" required>
+                    <option value="30" data-i18n="an.dur30">30 minutes</option>
+                    <option value="45" selected data-i18n="an.dur45">45 minutes</option>
+                    <option value="60" data-i18n="an.dur60">60 minutes</option>
+                    <option value="90" data-i18n="an.dur90">90 minutes</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <span class="label" data-i18n="an.equipment">Available equipment <span class="req">*</span></span>
+                  <div class="radio-row" role="radiogroup" aria-describedby="equipmentError">
+                    <label class="radio-item"><input type="radio" name="equipment" value="full-gym" required><span data-i18n="an.eqFull">Full gym</span></label>
+                    <label class="radio-item"><input type="radio" name="equipment" value="dumbbells"><span data-i18n="an.eqDumbbells">Dumbbells</span></label>
+                    <label class="radio-item"><input type="radio" name="equipment" value="home"><span data-i18n="an.eqHome">Home workout</span></label>
+                    <label class="radio-item"><input type="radio" name="equipment" value="bodyweight"><span data-i18n="an.eqBodyweight">Bodyweight only</span></label>
+                  </div>
+                  <span class="error" id="equipmentError" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend data-i18n="an.sectionLimits">3. Limitations (optional)</legend>
+              <div class="field">
+                <label class="label" for="limitations" data-i18n="an.limitations">Injuries or limitations</label>
+                <select class="select" id="limitations" name="limitations">
+                  <option value="none" data-i18n="an.limNone">None</option>
+                  <option value="knee" data-i18n="an.limKnee">Knee</option>
+                  <option value="back" data-i18n="an.limBack">Lower back</option>
+                  <option value="shoulder" data-i18n="an.limShoulder">Shoulder</option>
+                  <option value="wrist" data-i18n="an.limWrist">Wrist</option>
+                </select>
+                <span class="hint" data-i18n="an.limHint">We remove movements that commonly load that area. This is not medical advice.</span>
+              </div>
+              <div class="field">
+                <label class="label" for="exclusions" data-i18n="an.exclusions">Exercises to exclude</label>
+                <input class="input" type="text" id="exclusions" name="exclusions" placeholder="e.g. deadlift, overhead press" data-i18n-placeholder="an.exclusionsPh">
+                <span class="hint" data-i18n="an.exclusionsHint">Comma-separated names. They are removed from every generated plan.</span>
+              </div>
+            </fieldset>
+
+            <div class="row">
+              <button class="btn" type="submit" data-i18n="an.analyze">Analyze my body</button>
+              <button class="btn btn-ghost" type="reset" data-i18n="an.reset">Clear</button>
+              <a class="btn btn-ghost" href="workout-generator.html" data-i18n="an.toGenerator">Go to the plan →</a>
+            </div>
+          </form>
+
+          <!-- ------------------------------ results ---------------------------- -->
+          <aside class="result-panel">
+            <div class="card bmi-card">
+              <div class="ring" id="bmiRing">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#38BDF8"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="track" cx="60" cy="60" r="52"></circle>
+                  <circle class="bar" id="bmiBar" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+                </svg>
+                <div class="ring-label">
+                  <b id="bmiValue">—</b>
+                  <span data-i18n="an.bmiLabel">BMI</span>
+                </div>
+              </div>
+              <p class="badge accent" id="bmiCategory" data-i18n="an.notYet">Not calculated yet</p>
+
+              <div class="bmi-scale">
+                <div class="bmi-bar"><span class="bmi-marker" id="bmiMarker" style="inset-inline-start:0%"></span></div>
+                <div class="bmi-labels">
+                  <span>16</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+                </div>
+              </div>
+
+              <dl class="summary-list" id="summaryList">
+                <div><dt data-i18n="an.sumHeight">Height</dt><dd id="sumHeight">—</dd></div>
+                <div><dt data-i18n="an.sumWeight">Weight</dt><dd id="sumWeight">—</dd></div>
+                <div><dt data-i18n="an.sumGoal">Goal</dt><dd id="sumGoal">—</dd></div>
+                <div><dt data-i18n="an.sumDays">Days per week</dt><dd id="sumDays">—</dd></div>
+                <div><dt data-i18n="an.sumSplit">Suggested split</dt><dd id="sumSplit">—</dd></div>
+              </dl>
+
+              <div class="note-box">
+                <span aria-hidden="true">⚠</span>
+                <p><b data-i18n="an.noteTitle">BMI is a screening measure, not a diagnosis.</b>
+                <span data-i18n="an.noteText">It does not measure body fat or fitness, and it misreads very muscular bodies. If you have an injury or a medical condition, get a qualified professional's assessment before you start a program.</span></p>
+              </div>
+            </div>
+
+            <div class="card card-body">
+              <h2 data-i18n="an.recTitle">Your recommendations</h2>
+              <ul class="list-check" id="recList">
+                <li data-i18n="an.recEmpty">Fill the form and press Analyze to see your recommendations.</li>
+              </ul>
+              <a class="btn btn-sm" href="workout-generator.html" id="toPlanBtn" data-i18n="an.buildPlan">Build my plan</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="IRONFIT logo">
+              <span>IRONFIT<small data-i18n="brand.tagline">Smart Fitness</small></span>
+            </a>
+            <p data-i18n="footer.about">Build Your Strength. Shape Your Future. A bilingual fitness platform built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on YouTube">YT</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.platform">Platform</h4>
+            <ul>
+              <li><a href="body-analyzer.html" data-i18n="nav.analyzer">Body Analyzer</a></li>
+              <li><a href="workout-generator.html" data-i18n="nav.generator">Workout Plan</a></li>
+              <li><a href="exercises.html" data-i18n="nav.library">Exercises</a></li>
+              <li><a href="progress.html" data-i18n="nav.progress">Progress</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5 data-i18n="footer.support">Support</h5>
+            <ul>
+              <li><a href="contact.html" data-i18n="nav.contact">Join</a></li>
+              <li><a href="contact.html#faq" data-i18n="footer.faq">FAQ</a></li>
+              <li><a href="exercise-details.html?ex=barbell-bench-press" data-i18n="footer.sample">Sample technique sheet</a></li>
+              <li><a href="contact.html" data-i18n="footer.privacy">Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Weekly plan email</h6>
+            <p class="small" data-i18n="footer.newsletterText">One email a week with a training tip and the week's plan. Demo only.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@example.com" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Nothing is sent to a server.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> IRONFIT — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="contact.html#faq" data-i18n="footer.health">Health notice</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

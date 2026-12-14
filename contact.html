@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join IRONFIT — Registration</title>
+  <meta name="description" content="Create an IRONFIT member profile: validated registration form, gym details and the health notice.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Join IRONFIT — Registration">
+  <meta property="og:description" content="Create an IRONFIT member profile: validated registration form, gym details and the health notice.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="contact">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="IRONFIT logo">
+          <span>IRONFIT<small data-i18n="brand.tagline">Smart Fitness</small></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="body-analyzer.html" data-i18n="nav.analyzer">Body Analyzer</a></li>
+          <li><a href="workout-generator.html" data-i18n="nav.generator">Workout Plan</a></li>
+          <li><a href="exercises.html" data-i18n="nav.library">Exercises</a></li>
+          <li><a href="progress.html" data-i18n="nav.progress">Progress</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Join</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">☾</button>
+          <a class="btn btn-sm nav-cta" href="workout-generator.html" data-i18n="nav.buildPlan">Build my plan</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a><span aria-hidden="true">/</span><span data-i18n="nav.contact">Join</span>
+          </nav>
+          <span class="eyebrow" data-i18n="ct.eyebrow">Registration &amp; contact</span>
+          <h1 data-i18n="ct.title">Join IRONFIT</h1>
+          <p data-i18n="ct.intro">Create your member profile. Every field is validated in the browser before it is accepted, and nothing is sent to a server — the confirmation is stored on this device.</p>
+        </div>
+      </section>
+
+      <section class="section tight">
+        <div class="container join-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 style="font-size:1.1rem" data-i18n="ct.formTitle">Member registration</h2>
+              <span class="badge" data-i18n="ct.required">* required</span>
+            </div>
+            <form class="form panel-body join-form" id="joinForm" novalidate>
+              <fieldset class="form-section">
+                <legend data-i18n="ct.sectionYou">1. Your details</legend>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="fullName"><span data-i18n="ct.name">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" type="text" id="fullName" name="fullName" placeholder="Mohamed Esam" autocomplete="name" required minlength="3" maxlength="60" aria-describedby="fullNameError">
+                    <span class="error" id="fullNameError" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="email"><span data-i18n="ct.email">Email</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="emailError">
+                    <span class="error" id="emailError" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="password"><span data-i18n="ct.password">Password</span> <span class="req" aria-hidden="true">*</span></label>
+                    <div class="input-with-action">
+                      <input class="input" type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8" aria-describedby="passwordError passwordHint">
+                      <button class="peek" type="button" id="togglePassword" aria-label="Show password">👁</button>
+                    </div>
+                    <span class="hint" id="passwordHint" data-i18n="ct.passwordHint">8+ characters with at least one number.</span>
+                    <span class="error" id="passwordError" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="phone" data-i18n="ct.phone">Phone (optional)</label>
+                    <input class="input" type="tel" id="phone" name="phone" placeholder="+20 100 000 0000" autocomplete="tel">
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend data-i18n="ct.sectionGoals">2. Your training</legend>
+                <div class="form-grid">
+                  <div class="field">
+                    <label class="label" for="memberGoal"><span data-i18n="an.goal">Main goal</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select class="select" id="memberGoal" name="memberGoal" required aria-describedby="memberGoalError">
+                      <option value="" data-i18n="an.choose">Choose…</option>
+                      <option value="hypertrophy" data-i18n="goal.hypertrophy">Muscle hypertrophy</option>
+                      <option value="strength" data-i18n="goal.strength">Strength</option>
+                      <option value="fatloss" data-i18n="goal.fatloss">Weight loss</option>
+                      <option value="general" data-i18n="goal.general">General fitness</option>
+                      <option value="endurance" data-i18n="goal.endurance">Endurance</option>
+                    </select>
+                    <span class="error" id="memberGoalError" role="alert"></span>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="memberDays" data-i18n="an.days">Training days per week</label>
+                    <select class="select" id="memberDays" name="memberDays">
+                      <option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <span class="label" data-i18n="ct.membership">Membership <span class="req">*</span></span>
+                    <div class="radio-row" role="radiogroup" aria-describedby="membershipError">
+                      <label class="radio-item"><input type="radio" name="membership" value="online" required><span data-i18n="ct.online">Online only</span></label>
+                      <label class="radio-item"><input type="radio" name="membership" value="gym"><span data-i18n="ct.gym">Gym + online</span></label>
+                      <label class="radio-item"><input type="radio" name="membership" value="pt"><span data-i18n="ct.pt">Personal training</span></label>
+                    </div>
+                    <span class="error" id="membershipError" role="alert"></span>
+                  </div>
+                  <div class="field full">
+                    <span class="label" data-i18n="ct.interests">What do you want from IRONFIT? <span class="req">*</span></span>
+                    <div class="check-row">
+                      <label class="check-item"><input type="checkbox" name="interests" value="plan"><span data-i18n="ct.intPlan">A weekly plan</span></label>
+                      <label class="check-item"><input type="checkbox" name="interests" value="technique"><span data-i18n="ct.intTech">Technique coaching</span></label>
+                      <label class="check-item"><input type="checkbox" name="interests" value="nutrition"><span data-i18n="ct.intNutrition">Nutrition guidance</span></label>
+                      <label class="check-item"><input type="checkbox" name="interests" value="progress"><span data-i18n="ct.intProgress">Progress tracking</span></label>
+                    </div>
+                    <span class="error" id="interestsError" role="alert"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="form-section">
+                <legend data-i18n="ct.sectionMessage">3. Message</legend>
+                <div class="field">
+                  <label class="label" for="message"><span data-i18n="ct.message">Anything we should know?</span> <span class="req" aria-hidden="true">*</span></label>
+                  <textarea class="textarea" id="message" name="message" rows="5" required minlength="20" maxlength="600" placeholder="Your goal, your training history, or a question about the plan…" aria-describedby="messageError messageCount"></textarea>
+                  <div class="spread"><span class="error" id="messageError" role="alert"></span><span class="hint" id="messageCount">0 / 600</span></div>
+                </div>
+                <div class="field">
+                  <label class="check-item" style="width:100%">
+                    <input type="checkbox" id="terms" name="terms" required aria-describedby="termsError">
+                    <span><span data-i18n="ct.terms">I confirm I have read the health notice and I train at my own risk.</span> <span class="req" aria-hidden="true">*</span></span>
+                  </label>
+                  <span class="error" id="termsError" role="alert"></span>
+                </div>
+              </fieldset>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+              <div class="row">
+                <button class="btn" type="submit" data-i18n="ct.submit">Create my profile</button>
+                <button class="btn btn-ghost" type="reset" data-i18n="ct.reset">Clear form</button>
+                <span class="hint" data-i18n="ct.demoNote">Demo form — nothing leaves your browser.</span>
+              </div>
+            </form>
+          </div>
+
+          <aside class="join-aside">
+            <div class="card info-card">
+              <span class="ic" aria-hidden="true">📍</span>
+              <b data-i18n="ct.addressTitle">The gym</b>
+              <p data-i18n="ct.address">IRONFIT Training Floor — El Arish, North Sinai, Egypt.</p>
+              <a class="link-inline small" href="https://www.google.com/maps/search/gym+El+Arish" target="_blank" rel="noopener noreferrer" data-i18n="ct.openMaps">Open in Google Maps</a>
+            </div>
+            <div class="card info-card">
+              <span class="ic" aria-hidden="true">✉️</span>
+              <b data-i18n="ct.emailTitle">Email</b>
+              <p><a class="link-inline" href="mailto:eng.mohamedsalama68@gmail.com">eng.mohamedsalama68@gmail.com</a></p>
+              <p class="hint" data-i18n="ct.reply">Replies within two working days.</p>
+            </div>
+            <div class="card info-card">
+              <span class="ic" aria-hidden="true">🕐</span>
+              <b data-i18n="ct.hoursTitle">Opening hours</b>
+              <table class="hours-table">
+                <thead><tr><th data-i18n="ct.day">Day</th><th data-i18n="ct.hours">Hours</th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="day.sun">Sunday</td><td>06:00 – 23:00</td></tr>
+                  <tr><td data-i18n="day.mon">Monday</td><td>06:00 – 23:00</td></tr>
+                  <tr><td data-i18n="day.tue">Tuesday</td><td>06:00 – 23:00</td></tr>
+                  <tr><td data-i18n="day.wed">Wednesday</td><td>06:00 – 23:00</td></tr>
+                  <tr><td data-i18n="day.thu">Thursday</td><td>06:00 – 23:00</td></tr>
+                  <tr><td data-i18n="day.fri">Friday</td><td>14:00 – 22:00</td></tr>
+                  <tr><td data-i18n="day.sat">Saturday</td><td>08:00 – 22:00</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card info-card">
+              <span class="ic" aria-hidden="true">🛡</span>
+              <b data-i18n="ct.healthTitle">Health notice</b>
+              <p class="small" data-i18n="ct.healthText">IRONFIT gives general training information. It is not medical advice and it does not replace a physiotherapist or a doctor. Stop if something hurts sharply.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section tight" id="faq">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="ct.faqEyebrow">Questions</span>
+            <h2 class="section-title" data-i18n="ct.faqTitle">Before you start</h2>
+          </div>
+          <div class="faq">
+            <details class="faq-item" open>
+              <summary data-i18n="ct.faq1">Is the plan really personalised?</summary>
+              <p data-i18n="ct.faq1Text">It is generated from your answers — goal, experience, days, equipment and exclusions — using a fixed exercise database and standard split structures. It is not an AI model, and it does not replace a coach who can watch you lift.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="ct.faq2">What does the BMI number actually tell me?</summary>
+              <p data-i18n="ct.faq2Text">Only whether your weight is high or low for your height. It cannot tell muscle from fat, and it misreads very muscular people. Use it as a rough screening number, never as a diagnosis.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="ct.faq3">I have an injury. Can I still use it?</summary>
+              <p data-i18n="ct.faq3Text">You can exclude movements and pick the body area that bothers you, and the generator will remove exercises that commonly load it. That is not rehabilitation. Get a qualified professional to assess the injury first, then bring their guidance back here.</p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="ct.faq4">Do the demonstration videos need internet?</summary>
+              <p data-i18n="ct.faq4Text">Yes. They are third-party videos embedded from YouTube with the official player, and each one credits its channel. The rest of the site — plans, library text, progress — works offline.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="IRONFIT logo">
+              <span>IRONFIT<small data-i18n="brand.tagline">Smart Fitness</small></span>
+            </a>
+            <p data-i18n="footer.about">Build Your Strength. Shape Your Future. A bilingual fitness platform built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on YouTube">YT</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.platform">Platform</h4>
+            <ul>
+              <li><a href="body-analyzer.html" data-i18n="nav.analyzer">Body Analyzer</a></li>
+              <li><a href="workout-generator.html" data-i18n="nav.generator">Workout Plan</a></li>
+              <li><a href="exercises.html" data-i18n="nav.library">Exercises</a></li>
+              <li><a href="progress.html" data-i18n="nav.progress">Progress</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5 data-i18n="footer.support">Support</h5>
+            <ul>
+              <li><a href="contact.html" data-i18n="nav.contact">Join</a></li>
+              <li><a href="contact.html#faq" data-i18n="footer.faq">FAQ</a></li>
+              <li><a href="exercise-details.html?ex=barbell-bench-press" data-i18n="footer.sample">Sample technique sheet</a></li>
+              <li><a href="contact.html" data-i18n="footer.privacy">Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Weekly plan email</h6>
+            <p class="small" data-i18n="footer.newsletterText">One email a week with a training tip and the week's plan. Demo only.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@example.com" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Nothing is sent to a server.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> IRONFIT — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="contact.html#faq" data-i18n="footer.health">Health notice</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

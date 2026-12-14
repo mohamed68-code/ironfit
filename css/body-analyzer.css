@@ -1,0 +1,78 @@
+/* ==========================================================================
+   IRONFIT — body-analyzer.css
+   Assessment desk: a long form on one side, a live result card on the other.
+   ========================================================================== */
+
+.analyzer-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+.analyzer-form .form-section {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  margin: 0;
+  display: grid;
+  gap: var(--s-4);
+  background: var(--surface);
+}
+.analyzer-form legend {
+  padding-inline: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.result-panel { position: sticky; top: calc(var(--nav-h) + 16px); display: grid; gap: var(--s-4); }
+
+.bmi-card { display: grid; gap: var(--s-4); padding: var(--s-5); justify-items: center; text-align: center; }
+.bmi-scale { width: 100%; display: grid; gap: 6px; }
+.bmi-bar {
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38BDF8 0%, #22D3EE 22%, #34D399 45%, #FBBF24 68%, #FB7185 100%);
+  position: relative;
+}
+.bmi-marker {
+  position: absolute;
+  inset-block-start: -5px;
+  width: 4px; height: 22px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0,0,0,.45);
+  transition: inset-inline-start .6s var(--ease-out);
+}
+.bmi-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-mute); font-weight: 700; letter-spacing: .04em; }
+
+.summary-list { display: grid; gap: 0; }
+.summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 9px 0;
+  border-block-end: 1px dashed var(--border);
+  font-size: 13.5px;
+}
+.summary-list div:last-child { border-block-end: 0; }
+.summary-list dt { color: var(--text-mute); }
+.summary-list dd { margin: 0; font-weight: 700; text-align: end; }
+
+.note-box {
+  display: flex;
+  gap: 10px;
+  padding: var(--s-4);
+  border-radius: var(--r-sm);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.note-box b { color: var(--warn); }
+
+@media (max-width: 980px) {
+  .analyzer-layout { grid-template-columns: 1fr; }
+  .result-panel { position: static; }
+}

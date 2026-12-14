@@ -1,0 +1,74 @@
+/* ==========================================================================
+   IRONFIT — contact.css
+   Join desk: registration form, gym details and the FAQ.
+   ========================================================================== */
+
+.join-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.join-form .form-section {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  margin: 0;
+  display: grid;
+  gap: var(--s-4);
+  background: var(--surface);
+}
+.join-form legend {
+  padding-inline: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.join-aside { display: grid; gap: var(--s-4); }
+.join-aside .info-card { padding: var(--s-5); display: grid; gap: 6px; }
+.join-aside .info-card .ic {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  font-size: 17px;
+  margin-block-end: 4px;
+}
+.input-with-action { position: relative; display: grid; }
+.input-with-action .input { padding-inline-end: 46px; }
+.input-with-action .peek {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-mute);
+  cursor: pointer;
+}
+.hours-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.hours-table th, .hours-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: start; }
+.hours-table th { background: var(--surface-2); color: var(--text-mute); font-weight: 700; }
+
+.faq { display: grid; gap: 12px; max-width: 900px; }
+.faq-item { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); padding: var(--s-4) var(--s-5); }
+.faq-item[open] { background: var(--surface-2); border-color: var(--border-strong); }
+.faq-item summary { cursor: pointer; font-weight: 800; font-size: 14.5px; list-style: none; display: flex; gap: 12px; align-items: center; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before {
+  content: "+";
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--purple);
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+.faq-item[open] summary::before { content: "−"; }
+.faq-item p { margin-block-start: var(--s-3); font-size: 14px; }
+
+@media (max-width: 980px) {
+  .join-layout { grid-template-columns: 1fr; }
+}

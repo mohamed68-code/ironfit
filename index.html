@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IRONFIT — Build Your Strength. Shape Your Future.</title>
+  <meta name="description" content="IRONFIT is a bilingual smart fitness platform: body assessment, a workout generator, a real exercise library with technique guides, and a progress tracker.">
+  <meta name="author" content="Mohamed Esam, Nouredin Negm, Mahmoud Eldamaty, Mohamed Reda">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IRONFIT — Build Your Strength. Shape Your Future.">
+  <meta property="og:description" content="Smart fitness and workout planning: assessment, generator, exercise library and progress tracking.">
+  <meta property="og:image" content="images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/theme.js"></script>
+  <script src="js/language.js"></script>
+</head>
+<body data-page="home">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg" alt="IRONFIT logo">
+          <span>IRONFIT<small data-i18n="brand.tagline">Smart Fitness</small></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="body-analyzer.html" data-i18n="nav.analyzer">Body Analyzer</a></li>
+          <li><a href="workout-generator.html" data-i18n="nav.generator">Workout Plan</a></li>
+          <li><a href="exercises.html" data-i18n="nav.library">Exercises</a></li>
+          <li><a href="progress.html" data-i18n="nav.progress">Progress</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Join</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">AR</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme">☾</button>
+          <a class="btn btn-sm nav-cta" href="workout-generator.html" data-i18n="nav.buildPlan">Build my plan</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ================================ HERO ================================ -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="kicker" data-i18n="home.kicker">Personal training, without the guesswork</span>
+            <h1 class="hero-title">
+              <span data-i18n="home.title1">Transform Your Body.</span><br>
+              <span class="gradient-text" data-i18n="home.title2">Elevate Your Strength.</span>
+            </h1>
+            <p class="hero-text" data-i18n="home.heroText">
+              IRONFIT reads your goal, your experience and the equipment you actually have, then builds a
+              week you can follow — with the technique for every exercise written out, in Arabic and English.
+            </p>
+            <div class="hero-actions">
+              <a class="btn magnetic" href="body-analyzer.html" data-i18n="common.getStarted">Get Started</a>
+              <a class="btn btn-ghost magnetic" href="exercises.html" data-i18n="common.exploreExercises">Explore Exercises</a>
+            </div>
+            <div class="stat-band">
+              <div class="stat">
+                <span class="stat-num" data-count="27" data-suffix="">0</span>
+                <span class="stat-label" data-i18n="home.statExercises">Exercises</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="7" data-suffix="">0</span>
+                <span class="stat-label" data-i18n="home.statGroups">Muscle groups</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="5" data-suffix="">0</span>
+                <span class="stat-label" data-i18n="home.statGoals">Training goals</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-count="2" data-suffix="">0</span>
+                <span class="stat-label" data-i18n="home.statLanguages">Languages</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="stage" id="heroStage">
+              <div class="plate"></div>
+              <div class="plate p2"></div>
+              <img src="images/hero-athlete.svg" alt="Stylised athlete figure with training rings">
+            </div>
+            <div class="chip c1"><span aria-hidden="true">⚡</span><span data-i18n="home.chip1">Plan in 30 seconds</span></div>
+            <div class="chip c2"><span aria-hidden="true">🎯</span><span data-i18n="home.chip2">Goal-based splits</span></div>
+            <div class="chip c3"><span aria-hidden="true">🛡</span><span data-i18n="home.chip3">Safety first</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PROGRAMS ============================== -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="home.progEyebrow">Programs</span>
+            <h2 class="section-title" data-i18n="home.progTitle">Featured workout programs</h2>
+            <p class="section-sub" data-i18n="home.progSub">Four structures that cover almost every goal. The generator picks one for you, and you can change it.</p>
+          </div>
+          <div class="grid grid-4">
+            <article class="card program-card tilt reveal">
+              <div class="pc-media"><img src="images/prog-hypertrophy.svg" alt="Hypertrophy program artwork"></div>
+              <div class="pc-body">
+                <h3 data-i18n="prog.hypTitle">Hypertrophy</h3>
+                <p class="small" data-i18n="prog.hypText">Moderate loads, higher volume, controlled tempo — for building muscle size.</p>
+                <div class="pc-meta"><span data-i18n="prog.days4">4 days</span><span data-i18n="prog.levelAll">All levels</span></div>
+              </div>
+            </article>
+            <article class="card program-card tilt reveal" data-delay="1">
+              <div class="pc-media"><img src="images/prog-strength.svg" alt="Strength program artwork"></div>
+              <div class="pc-body">
+                <h3 data-i18n="prog.strTitle">Strength</h3>
+                <p class="small" data-i18n="prog.strText">Heavy compound lifts, low reps, long rests — for moving bigger numbers.</p>
+                <div class="pc-meta"><span data-i18n="prog.days3">3 days</span><span data-i18n="prog.levelInt">Intermediate+</span></div>
+              </div>
+            </article>
+            <article class="card program-card tilt reveal" data-delay="2">
+              <div class="pc-media"><img src="images/prog-fatloss.svg" alt="Fat loss program artwork"></div>
+              <div class="pc-body">
+                <h3 data-i18n="prog.fatTitle">Fat loss</h3>
+                <p class="small" data-i18n="prog.fatText">Full-body sessions plus steady conditioning, built to keep muscle while you lean out.</p>
+                <div class="pc-meta"><span data-i18n="prog.days3">3–4 days</span><span data-i18n="prog.levelAll">All levels</span></div>
+              </div>
+            </article>
+            <article class="card program-card tilt reveal" data-delay="3">
+              <div class="pc-media"><img src="images/prog-endurance.svg" alt="Endurance program artwork"></div>
+              <div class="pc-body">
+                <h3 data-i18n="prog.endTitle">Endurance</h3>
+                <p class="small" data-i18n="prog.endText">Higher reps, shorter rests and circuit work for work capacity.</p>
+                <div class="pc-meta"><span data-i18n="prog.days4">4 days</span><span data-i18n="prog.levelAll">All levels</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== EXERCISES ============================= -->
+      <section class="section tight">
+        <div class="container">
+          <div class="spread reveal" style="margin-block-end:var(--s-5);">
+            <div class="section-head" style="margin:0;">
+              <span class="eyebrow" data-i18n="home.popEyebrow">Library</span>
+              <h2 class="section-title" data-i18n="home.popTitle">Popular exercises</h2>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="exercises.html" data-i18n="common.viewLibrary">View the library</a>
+          </div>
+          <div class="grid grid-4" id="popularExercises"></div>
+        </div>
+      </section>
+
+      <!-- ================================ GOALS =============================== -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow" data-i18n="home.goalEyebrow">Choose your path</span>
+            <h2 class="section-title" data-i18n="home.goalTitle">What are you training for?</h2>
+            <p class="section-sub" data-i18n="home.goalSub">Your goal changes the sets, the reps, the rest and how often you train. Pick one to start.</p>
+          </div>
+          <div class="grid grid-4">
+            <a class="goal-tile reveal" href="body-analyzer.html?goal=hypertrophy">
+              <span class="goal-num">01</span>
+              <b data-i18n="goal.hypertrophy">Muscle hypertrophy</b>
+              <span data-i18n="goal.hypText">Add size with controlled volume.</span>
+            </a>
+            <a class="goal-tile reveal" data-delay="1" href="body-analyzer.html?goal=strength">
+              <span class="goal-num">02</span>
+              <b data-i18n="goal.strength">Strength</b>
+              <span data-i18n="goal.strText">Get stronger on the big lifts.</span>
+            </a>
+            <a class="goal-tile reveal" data-delay="2" href="body-analyzer.html?goal=fatloss">
+              <span class="goal-num">03</span>
+              <b data-i18n="goal.fatloss">Weight loss</b>
+              <span data-i18n="goal.fatText">Train consistently, keep your muscle.</span>
+            </a>
+            <a class="goal-tile reveal" data-delay="3" href="body-analyzer.html?goal=general">
+              <span class="goal-num">04</span>
+              <b data-i18n="goal.general">General fitness</b>
+              <span data-i18n="goal.genText">Feel better, move better, every week.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================= WHY ================================ -->
+      <section class="section tight">
+        <div class="container">
+          <div class="grid grid-2" style="align-items:center;">
+            <div class="stack reveal">
+              <span class="eyebrow" data-i18n="home.whyEyebrow">Why IRONFIT</span>
+              <h2 class="section-title" data-i18n="home.whyTitle">A plan you can actually follow</h2>
+              <p data-i18n="home.whyText">
+                Most programs fail because they ignore the two things that decide whether you show up:
+                the equipment you have, and the time you can give. IRONFIT starts from both, then keeps the
+                volume inside safe ranges for your experience level.
+              </p>
+              <ul class="list-check">
+                <li data-i18n="home.whyPoint1">Sets, reps and rest written for your goal — not a generic list</li>
+                <li data-i18n="home.whyPoint2">Every exercise has technique steps, breathing and common mistakes</li>
+                <li data-i18n="home.whyPoint3">Plans respect the equipment you tick and the movements you exclude</li>
+                <li data-i18n="home.whyPoint4">Progress, weight and personal records saved on your device</li>
+              </ul>
+              <div class="row">
+                <a class="btn btn-sm" href="workout-generator.html" data-i18n="home.whyCta">Build my plan</a>
+                <a class="btn btn-sm btn-ghost" href="progress.html" data-i18n="nav.progress">Progress</a>
+              </div>
+            </div>
+            <div class="grid reveal" data-delay="2" style="gap:14px;">
+              <div class="why-item"><span class="why-icon" aria-hidden="true">🧭</span><b data-i18n="home.why1Title">Assessment first</b><p class="small" data-i18n="home.why1Text">Age, height, weight, experience and equipment — then a BMI reading with its limits stated plainly.</p></div>
+              <div class="why-item"><span class="why-icon" aria-hidden="true">📋</span><b data-i18n="home.why2Title">Generated, not guessed</b><p class="small" data-i18n="home.why2Text">Every plan comes from a fixed exercise database and published split structures.</p></div>
+              <div class="why-item"><span class="why-icon" aria-hidden="true">📈</span><b data-i18n="home.why3Title">Tracked week to week</b><p class="small" data-i18n="home.why3Text">Weight, waist, sessions completed and personal records in one log.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================ TEAM ================================ -->
+      <section class="section tight" id="team">
+        <div class="container">
+          <div class="section-head center reveal">
+            <span class="eyebrow" data-i18n="home.teamEyebrow">The team</span>
+            <h2 class="section-title" data-i18n="home.teamTitle">Built by four students</h2>
+            <p class="section-sub" data-i18n="home.teamSub">Web Technology course project — design, front-end, content and testing by the team below.</p>
+          </div>
+          <div class="grid grid-4">
+            <article class="card team-card reveal">
+              <div class="team-avatar"><img src="images/team-mohamed-esam.svg" alt="Portrait of Mohamed Esam" data-i18n-alt="team.alt1"></div>
+              <h3 data-i18n="team.name1">Mohamed Esam</h3>
+              <p class="team-role" data-i18n="team.roleLead">Team lead &amp; front-end</p>
+              <p class="small" data-i18n="team.esamBio">Design system, home page and the 3D stage.</p>
+            </article>
+            <article class="card team-card reveal" data-delay="1">
+              <div class="team-avatar"><img src="images/team-nouredin-negm.svg" alt="Portrait of Nouredin Negm" data-i18n-alt="team.alt2"></div>
+              <h3 data-i18n="team.name2">Nouredin Negm</h3>
+              <p class="team-role" data-i18n="team.roleJs">JavaScript &amp; data</p>
+              <p class="small" data-i18n="team.negmBio">Exercise database, generator logic and storage.</p>
+            </article>
+            <article class="card team-card reveal" data-delay="2">
+              <div class="team-avatar"><img src="images/team-mahmoud-eldamaty.svg" alt="Portrait of Mahmoud Eldamaty" data-i18n-alt="team.alt3"></div>
+              <h3 data-i18n="team.name3">Mahmoud Eldamaty</h3>
+              <p class="team-role" data-i18n="team.roleUi">UI &amp; accessibility</p>
+              <p class="small" data-i18n="team.damatyBio">Forms, validation, responsive layout and RTL.</p>
+            </article>
+            <article class="card team-card reveal" data-delay="3">
+              <div class="team-avatar"><img src="images/team-mohamed-reda.svg" alt="Portrait of Mohamed Reda" data-i18n-alt="team.alt4"></div>
+              <h3 data-i18n="team.name4">Mohamed Reda</h3>
+              <p class="team-role" data-i18n="team.roleContent">Content &amp; QA</p>
+              <p class="small" data-i18n="team.redaBio">Bilingual technique content and testing.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ TESTIMONIALS ============================ -->
+      <section class="section tight">
+        <div class="container">
+          <div class="section-head center reveal">
+            <span class="eyebrow" data-i18n="home.testiEyebrow">Members</span>
+            <h2 class="section-title" data-i18n="home.testiTitle">What members say</h2>
+          </div>
+          <div class="grid grid-3">
+            <article class="card quote-card reveal">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p data-i18n="home.testi1">"I had no idea what to do with two dumbbells. The plan gave me four sessions a week and I have not missed one."</p>
+              <div class="quote-person"><span class="quote-avatar">OH</span><div><b data-i18n="home.testi1Name">Omar Hany</b><span class="small muted" data-i18n="home.testi1Role">Member, 8 months</span></div></div>
+            </article>
+            <article class="card quote-card reveal" data-delay="1">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p data-i18n="home.testi2">"The technique notes are the useful part. I fixed my bench setup from the common-mistakes list alone."</p>
+              <div class="quote-person"><span class="quote-avatar">MA</span><div><b data-i18n="home.testi2Name">Mariam Adel</b><span class="small muted" data-i18n="home.testi2Role">Member, 1 year</span></div></div>
+            </article>
+            <article class="card quote-card reveal" data-delay="2">
+              <div class="stars" aria-label="5 out of 5">★★★★★</div>
+              <p data-i18n="home.testi3">"Arabic version is the same quality as the English one. Everything is translated, including the exercise steps."</p>
+              <div class="quote-person"><span class="quote-avatar">YK</span><div><b data-i18n="home.testi3Name">Youssef Kamel</b><span class="small muted" data-i18n="home.testi3Role">Member, 6 months</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================= CTA ================================ -->
+      <section class="section tight">
+        <div class="container">
+          <div class="cta-band reveal">
+            <h2 data-i18n="home.ctaTitle">Your first week starts with one form</h2>
+            <p data-i18n="home.ctaText">Tell IRONFIT your goal and your equipment, and walk into the gym with a plan instead of a guess.</p>
+            <a class="btn" href="body-analyzer.html" data-i18n="home.ctaButton">Start my assessment</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col footer-brand">
+            <a class="brand" href="index.html">
+              <img src="images/logo.svg" alt="IRONFIT logo">
+              <span>IRONFIT<small data-i18n="brand.tagline">Smart Fitness</small></span>
+            </a>
+            <p data-i18n="footer.about">Build Your Strength. Shape Your Future. A bilingual fitness platform built with HTML, CSS and vanilla JavaScript.</p>
+            <div class="social">
+              <a href="https://github.com/mohamed68-code" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on GitHub">GH</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on LinkedIn">in</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="IRONFIT on YouTube">YT</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="footer.platform">Platform</h4>
+            <ul>
+              <li><a href="body-analyzer.html" data-i18n="nav.analyzer">Body Analyzer</a></li>
+              <li><a href="workout-generator.html" data-i18n="nav.generator">Workout Plan</a></li>
+              <li><a href="exercises.html" data-i18n="nav.library">Exercises</a></li>
+              <li><a href="progress.html" data-i18n="nav.progress">Progress</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5 data-i18n="footer.support">Support</h5>
+            <ul>
+              <li><a href="contact.html" data-i18n="nav.contact">Join</a></li>
+              <li><a href="contact.html#faq" data-i18n="footer.faq">FAQ</a></li>
+              <li><a href="exercise-details.html?ex=barbell-bench-press" data-i18n="footer.sample">Sample technique sheet</a></li>
+              <li><a href="contact.html" data-i18n="footer.privacy">Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col newsletter-col">
+            <h6 data-i18n="footer.newsletter">Weekly plan email</h6>
+            <p class="small" data-i18n="footer.newsletterText">One email a week with a training tip and the week's plan. Demo only.</p>
+            <form class="newsletter" id="newsletterForm" novalidate>
+              <label class="sr-only" for="newsletterEmail" data-i18n="footer.emailLabel">Email address</label>
+              <input type="email" id="newsletterEmail" name="newsletterEmail" placeholder="you@example.com" required>
+              <button class="btn btn-sm" type="submit" data-i18n="footer.subscribe">Subscribe</button>
+            </form>
+            <p class="hint" data-i18n="footer.newsletterHint">Nothing is sent to a server.</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> IRONFIT — <span data-i18n="footer.rights">All rights reserved.</span></span>
+          <nav aria-label="Footer navigation">
+            <a href="contact.html" data-i18n="footer.privacy">Privacy</a>
+            <a href="contact.html" data-i18n="footer.terms">Terms</a>
+            <a href="contact.html#faq" data-i18n="footer.health">Health notice</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

@@ -494,8 +494,10 @@ const PAGES = ['index.html', 'body-analyzer.html', 'workout-generator.html', 'ex
     const en = await page.evaluate(() => Array.from(document.querySelectorAll('#assistantLog .msg.bot')).map((m) => m.textContent).join(' '));
     if (!/screening measure/i.test(en)) throw new Error('no BMI answer: ' + en.slice(0, 120));
 
+    await page.evaluate(() => { window.IronI18n.setLang('en'); });
+    await new Promise((r) => setTimeout(r, 150));
     await page.click('#langToggle');
-    await new Promise((r) => setTimeout(r, 450));
+    await new Promise((r) => setTimeout(r, 600));
     const ar = await page.evaluate(() => ({
       panel: document.getElementById('assistantPanel').classList.contains('is-open'),
       log: document.getElementById('assistantLog').innerText
